@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оптимизация маршрутов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Оптимизация маршрута (генетический алгоритм)</h1>
+
+    <p>
+        Программа генерирует координаты на основе OpenStreetMap
+        и находит кратчайший маршрут между ними с помощью генетического алгоритма.
+    </p>
+
+    <label>Количество точек:</label>
+    <input type="number" id="points" value="10">
+
+    <label>Количество поколений:</label>
+    <input type="number" id="generations" value="300">
+
+    <button onclick="run()">Найти маршрут</button>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+async function run() {
+    const res = await fetch("/optimize", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            points: document.getElementById("points").value,
+            generations: document.getElementById("generations").value
+        })
+    });
+    document.getElementById("output").textContent =
+        JSON.stringify(await res.json(), null, 2);
+}
+</script>
+</body>
+</html>
